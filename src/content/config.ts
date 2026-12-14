@@ -14,7 +14,8 @@ const guidesCollection = defineCollection({
     featured: z.boolean().default(false),
     readingTime: z.string().default('6 min de lecture'),
     category: z.string().default('Guides & Comparatifs'),
-    targetKeyword: z.string().optional()
+    targetKeyword: z.string().optional(),
+    lang: z.enum(['fr-CH', 'de-CH', 'it-CH', 'en-CH']).default('fr-CH')
   })
 });
 

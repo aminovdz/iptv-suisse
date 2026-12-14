@@ -1,4 +1,11 @@
 ---
+import {
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  type HreflangAlternate,
+} from '../config/site';
+
 interface Props {
   title: string;
   description: string;
@@ -9,28 +16,43 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
+  lang?: string;
+  alternates?: HreflangAlternate[];
 }
 
 const {
   title,
   description,
   keywords,
-  image = '/images/og-banner.svg',
+  image = DEFAULT_OG_IMAGE,
   canonicalURL = Astro.url,
   type = 'website',
   publishedTime,
   modifiedTime,
   noindex = false,
+  lang = 'fr-CH',
+  alternates,
 } = Astro.props;
 
-const defaultKeywords = "iptv suisse, iptv schweiz, iptv tv, meilleur iptv suisse, abonnement iptv suisse, iptv suisse romande, iptv genève, iptv lausanne, streaming 4k suisse, national league direct";
-const keywordsString = Array.isArray(keywords) 
-  ? keywords.join(', ') 
-  : (keywords || defaultKeywords);
+const defaultKeywords =
+  'iptv suisse, abonnement iptv suisse, iptv abonnement, iptv premium, 4k iptv, meilleur iptv suisse, iptv schweiz, streaming 4k suisse';
+const keywordsString = Array.isArray(keywords)
+  ? keywords.join(', ')
+  : keywords || defaultKeywords;
 
-const siteUrl = 'https://iptvsuisse.it.com';
-const fullCanonicalURL = typeof canonicalURL === 'string' ? canonicalURL : new URL(Astro.url.pathname, Astro.site || siteUrl).toString();
-const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
+// Always resolve canonical and OG URLs to fully-qualified absolute URLs on https://iptv-suisse.pro
+const fullCanonicalURL = absoluteUrl(canonicalURL);
+const resolvedImage = image.endsWith('.svg') ? DEFAULT_OG_IMAGE : image;
+const ogImageUrl = absoluteUrl(resolvedImage);
+
+// Map BCP-47 lang to Open Graph locale
+const ogLocaleMap: Record<string, string> = {
+  'fr-CH': 'fr_CH',
+  'de-CH': 'de_CH',
+  'it-CH': 'it_CH',
+  'en-CH': 'en_GB',
+};
+const ogLocale = ogLocaleMap[lang] || 'fr_CH';
 ---
 
 <!-- Global Metadata -->
@@ -40,28 +62,33 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta name="theme-color" content="#0B0C10" />
 <meta name="color-scheme" content="dark" />
 
-<!-- SEO Canonical & Hreflang Tags (Swiss Trilingual & Global) -->
+<!-- SEO Canonical & Validated Hreflang Tags -->
 <link rel="canonical" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="fr-CH" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="de-CH" href={`${siteUrl}/iptv-schweiz`} />
-<link rel="alternate" hreflang="it-CH" href={`${siteUrl}/iptv-svizzera`} />
-<link rel="alternate" hreflang="fr" href={siteUrl} />
-<link rel="alternate" hreflang="x-default" href={siteUrl} />
+{alternates && alternates.length > 0 ? (
+  alternates.map((alt) => (
+    <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+  ))
+) : (
+  <>
+    <link rel="alternate" hreflang={lang} href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={fullCanonicalURL} />
+  </>
+)}
 
-<!-- Custom Swiss Favicon & Device Icons (Zero Default Astro Icons) -->
+<!-- Custom Swiss Favicon & Device Icons -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="apple-touch-icon" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.svg" />
-<meta name="apple-mobile-web-app-title" content="IPTV Suisse" />
-<meta name="application-name" content="IPTV Suisse" />
+<link rel="icon" type="image/png" sizes="512x512" href="/images/logo.png" />
+<link rel="apple-touch-icon" href="/images/logo.png" />
+<meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+<meta name="application-name" content={SITE_NAME} />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
 <meta name="keywords" content={keywordsString} />
-<meta name="author" content="IPTV Suisse" />
-<meta name="publisher" content="IPTV Suisse" />
+<meta name="author" content={SITE_NAME} />
+<meta name="publisher" content={SITE_NAME} />
 {noindex ? (
   <meta name="robots" content="noindex, nofollow" />
 ) : (
@@ -74,10 +101,13 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
-<meta property="og:site_name" content="IPTV Suisse" />
-<meta property="og:locale" content="fr_CH" />
-<meta property="og:locale:alternate" content="de_CH" />
-<meta property="og:locale:alternate" content="it_CH" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={ogLocale} />
+{ogLocale !== 'fr_CH' && <meta property="og:locale:alternate" content="fr_CH" />}
+{ogLocale !== 'de_CH' && <meta property="og:locale:alternate" content="de_CH" />}
+{ogLocale !== 'it_CH' && <meta property="og:locale:alternate" content="it_CH" />}
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
@@ -88,7 +118,7 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={ogImageUrl} />
 
-<!-- Performance Preconnect & Typography -->
+<!-- Performance Preconnect & Trimmed Typography Weights -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />

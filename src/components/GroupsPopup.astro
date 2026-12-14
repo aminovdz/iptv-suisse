@@ -114,8 +114,8 @@ const telegramChannelUrl = "https://t.me/castvera_com";
     closeBtn.addEventListener('click', hidePopup);
   }
 
-  // Trigger after 10 seconds on page if user hasn't seen it in 24h
-  if (shouldShowGroupsPopup()) {
-    setTimeout(showPopup, 10000);
+  // Trigger on desktop viewports only (avoids mobile intrusive interstitials)
+  if (window.innerWidth >= 768 && shouldShowGroupsPopup()) {
+    setTimeout(showPopup, 20000);
   }
 </script>

@@ -7,19 +7,26 @@ const cities = [
   { name: 'Genève', slug: 'geneve', canton: 'GE', region: 'Romande' },
   { name: 'Lausanne', slug: 'lausanne', canton: 'VD', region: 'Romande' },
   { name: 'Zürich', slug: 'zurich', canton: 'ZH', region: 'Deutschschweiz' },
-  { name: 'Basel', slug: 'basel', canton: 'BS', region: 'Deutschschweiz' },
-  { name: 'Bern', slug: 'bern', canton: 'BE', region: 'Deutschschweiz' },
+  { name: 'Bâle / Basel', slug: 'bale', canton: 'BS', region: 'Deutschschweiz' },
+  { name: 'Berne / Bern', slug: 'berne', canton: 'BE', region: 'Deutschschweiz' },
   { name: 'Lugano', slug: 'lugano', canton: 'TI', region: 'Svizzera Italiana' },
   { name: 'Fribourg', slug: 'fribourg', canton: 'FR', region: 'Romande' },
   { name: 'Neuchâtel', slug: 'neuchatel', canton: 'NE', region: 'Romande' },
   { name: 'Sion', slug: 'sion', canton: 'VS', region: 'Romande' },
-  { name: 'Luzern', slug: 'luzern', canton: 'LU', region: 'Deutschschweiz' },
-  { name: 'St. Gallen', slug: 'st-gallen', canton: 'SG', region: 'Deutschschweiz' },
-  { name: 'Biel / Bienne', slug: 'biel', canton: 'BE', region: 'Bilingue' }
+  { name: 'Lucerne / Luzern', slug: 'lucerne', canton: 'LU', region: 'Deutschschweiz' },
+  { name: 'Saint-Gall', slug: 'saint-gall', canton: 'SG', region: 'Deutschschweiz' },
+  { name: 'Bienne / Biel', slug: 'bienne', canton: 'BE', region: 'Bilingue' },
+  { name: 'La Chaux-de-Fonds', slug: 'la-chaux-de-fonds', canton: 'NE', region: 'Romande' },
+  { name: 'Yverdon-les-Bains', slug: 'yverdon-les-bains', canton: 'VD', region: 'Romande' },
+  { name: 'Montreux', slug: 'montreux', canton: 'VD', region: 'Romande' },
+  { name: 'Nyon', slug: 'nyon', canton: 'VD', region: 'Romande' }
 ];
 
 const quickLinks = [
-  { name: 'Accueil', href: '/' },
+  { name: 'Accueil (IPTV Suisse)', href: '/' },
+  { name: 'IPTV Schweiz (Deutsch)', href: '/iptv-schweiz' },
+  { name: 'IPTV Svizzera (Italiano)', href: '/iptv-svizzera' },
+  { name: 'IPTV Switzerland (English)', href: '/en/iptv-switzerland' },
   { name: 'Match Center & Scores Live', href: '/livescore' },
   { name: 'IPTV Sport 4K Direct', href: '/iptv-sport-suisse' },
   { name: 'Alternative Box & Câble', href: '/alternative-cable-tv-suisse' },
@@ -29,9 +36,12 @@ const quickLinks = [
 ];
 
 const guidesLinks = [
+  { name: 'Meilleur Abonnement IPTV Suisse (Guide)', href: '/guides/meilleur-abonnement-iptv-suisse-guide' },
   { name: "L'IPTV est-il légal en Suisse ? (Art. 19 LDA)", href: '/guides/legalite-iptv-suisse-lda-art-19' },
-  { name: 'Regarder la National League de Hockey en 4K', href: '/guides/regarder-national-league-hockey-suisse-iptv' },
-  { name: 'Guide installation Smart TV Samsung & LG', href: '/guides/installer-iptv-smart-tv-samsung-lg-suisse' },
+  { name: 'Installer IPTV sur Smart TV Samsung & LG', href: '/guides/installer-iptv-smart-tv-samsung-lg-suisse' },
+  { name: 'Installer IPTV sur Apple TV 4K & Fire Stick', href: '/guides/installer-iptv-apple-tv-fire-stick-suisse' },
+  { name: 'Bester IPTV Anbieter Schweiz (DE)', href: '/guides/bester-iptv-anbieter-schweiz' },
+  { name: 'Migliore IPTV Svizzera & Italia (IT)', href: '/guides/iptv-svizzera-canali-italiani-guida' },
   { name: 'Tous nos guides & tutoriels', href: '/guides' }
 ];
 
@@ -123,7 +133,7 @@ const legalLinks = [
         <div class="space-y-2 pt-2 text-xs">
           <div class="flex items-center gap-2 text-gray-300">
             <Mail class="w-4 h-4 text-[#DC2626]" />
-            <a href="mailto:contact@iptvsuisse.it.com" class="hover:text-white transition-colors">contact@iptvsuisse.it.com</a>
+            <a href="mailto:contact@iptv-suisse.pro" class="hover:text-white transition-colors">contact@iptv-suisse.pro</a>
           </div>
           <div class="flex items-center gap-2 text-gray-300">
             <Mail class="w-4 h-4 text-[#2563EB]" />
@@ -242,7 +252,7 @@ const legalLinks = [
         </span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 text-xs">
         {cities.map((city) => (
           <a
             href={`/locations/${city.slug}`}
@@ -261,7 +271,7 @@ const legalLinks = [
     <!-- Bottom Copyright & Compliance Disclaimer -->
     <div class="mt-12 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400 text-center sm:text-left">
       <p>
-        © {currentYear} <strong>IPTV Suisse</strong> (<a href="https://iptvsuisse.it.com" class="text-gray-300 hover:underline">iptvsuisse.it.com</a>). Tous droits réservés.
+        © {currentYear} <strong>IPTV Suisse</strong> (<a href="https://iptv-suisse.pro" class="text-gray-300 hover:underline">iptv-suisse.pro</a>). Tous droits réservés.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4 text-gray-400">
         <span>🇨🇭 Service optimisé pour la Suisse</span>

@@ -1,23 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StickyHeader from '../../components/StickyHeader.astro';
-import LiveScores from '../../components/LiveScores.astro';
-import FeatureGrid from '../../components/FeatureGrid.astro';
 import PricingCard from '../../components/PricingCard.astro';
-import ReferralBanner from '../../components/ReferralBanner.astro';
-import UserReviewsSection from '../../components/UserReviewsSection.astro';
-import ProcessSteps from '../../components/ProcessSteps.astro';
-import SupportedDevices from '../../components/SupportedDevices.astro';
-import CitiesList from '../../components/CitiesList.astro';
-import ContactForm from '../../components/ContactForm.astro';
-import FAQSection from '../../components/FAQSection.astro';
-import CTASection from '../../components/CTASection.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
-import SocialPopup from '../../components/SocialPopup.astro';
-import ExitPopup from '../../components/ExitPopup.astro';
-import GroupsPopup from '../../components/GroupsPopup.astro';
-import { Scale, ArrowRight, MessageCircle } from 'lucide-astro';
+import { Scale, ArrowRight, MessageCircle, CheckCircle2, ChevronDown } from 'lucide-astro';
+import { WHATSAPP_URL } from '../../config/site';
 
 export async function getStaticPaths() {
   const comparisons = [
@@ -27,10 +15,13 @@ export async function getStaticPaths() {
       competitorName: 'Swisscom blue TV',
       competitorPriceMonth: 'CHF 119',
       competitorPriceYear: "CHF 1'428",
+      annualSavings: "CHF 1'373",
       competitorBoxFee: 'CHF 5/mois (TV Box inclus/suppl.)',
       competitorCommitment: '24 Mois obligatoire',
       competitorSkipAds: 'CHF 7.90/mois pour zapper les pubs',
-      summary: "Swisscom blue TV propose une offre solide mais particulièrement coûteuse avec des frais cachés (option pour passer les pubs du Replay, engagement de 24 mois). IPTV Suisse vous fait économiser plus de CHF 1'350 chaque année."
+      summary: "Swisscom blue TV propose une offre solide mais particulièrement coûteuse avec des frais cachés (option pour passer les pubs du Replay à CHF 7.90/mois, packs sport blue Sport en supplément et engagement de 24 mois). IPTV Suisse vous fait économiser plus de CHF 1'350 chaque année.",
+      deepDive: "En ajoutant l'abonnement TV de base, l'option blue Sport (CHF 34.90/mois), le pack MySports et l'option Replay sans publicité, une facture mensuelle Swisscom dépasse rapidement CHF 115 à 140/mois. Avec IPTV Suisse, vous conservez votre connexion internet Swisscom existante tout en réduisant votre budget TV à CHF 55 pour l'année entière.",
+      verdict: "Idéal si vous souhaitez garder la fibre Swisscom tout en résiliant l'option TV coûteuse et les packs sport fragmentés."
     },
     {
       brand: 'iptv-suisse',
@@ -38,10 +29,13 @@ export async function getStaticPaths() {
       competitorName: 'Sunrise TV',
       competitorPriceMonth: 'CHF 99',
       competitorPriceYear: "CHF 1'188",
+      annualSavings: "CHF 1'133",
       competitorBoxFee: 'CHF 10/mois par décodeur additionnel',
       competitorCommitment: '12 à 24 Mois',
       competitorSkipAds: 'CHF 7.90/mois (Option Skip Ads)',
-      summary: "L'offre Sunrise TV implique un abonnement fixe contraignant et des suppléments pour chaque téléviseur supplémentaire. IPTV Suisse fonctionne sans boîtier propriétaire directement sur votre Smart TV."
+      summary: "L'offre Sunrise TV implique un abonnement fixe contraignant et des suppléments pour chaque téléviseur additionnel ainsi que pour supprimer la publicité en Replay. IPTV Suisse fonctionne sans boîtier propriétaire directement sur votre Smart TV.",
+      deepDive: "De nombreux foyers suisses clients Sunrise (anciennement UPC) constatent des hausses annuelles de tarifs et des frais de résiliation élevés. En passant à un abonnement IPTV Suisse 4K, vous économisez plus de CHF 1'100 par an et bénéficiez de vos chaînes sur tous vos écrans (salon, chambre, smartphone en déplacement).",
+      verdict: "Le meilleur choix pour couper les frais de location de TV Box Sunrise et les engagements de 24 mois."
     },
     {
       brand: 'iptv-suisse',
@@ -49,45 +43,65 @@ export async function getStaticPaths() {
       competitorName: 'Salt Home TV',
       competitorPriceMonth: 'CHF 49.95',
       competitorPriceYear: 'CHF 599.40',
+      annualSavings: 'CHF 544',
       competitorBoxFee: 'Obligation de souscrire à la fibre Salt',
       competitorCommitment: '12 Mois',
       competitorSkipAds: 'Replay 7j restreint',
-      summary: "Salt TV est conditionnée à l'éligibilité physique à la fibre Salt. IPTV Suisse fonctionne en toute indépendance quel que soit votre fournisseur d'accès internet en Suisse (Fibre, 5G, Câble)."
+      summary: "Salt TV est conditionnée à l'éligibilité physique à la fibre Salt et n'inclut pas les grands bouquets sportifs internationaux ni le catalogue VOD étendu. IPTV Suisse fonctionne en toute indépendance quel que soit votre fournisseur d'accès internet en Suisse.",
+      deepDive: "Si Salt Home reste compétitif pour l'accès fibre 10 Gbit/s, son offre TV sur Apple TV nécessite d'acheter des options supplémentaires pour la National League, la Champions League ou les chaînes étrangères. Combiner la fibre Salt avec IPTV Suisse (CHF 55/an) représente l'une des configurations les plus économiques de Suisse.",
+      verdict: "Parfait en complément de la fibre Salt ou si votre logement n'est pas éligible à Salt Home."
+    },
+    {
+      brand: 'iptv-suisse',
+      competitor: 'competiteurs-generiques',
+      competitorName: 'Revendeurs IPTV Génériques',
+      competitorPriceMonth: 'CHF 15–25 (instable)',
+      competitorPriceYear: 'CHF 180–300',
+      annualSavings: 'Stabilité + 24/7 Support',
+      competitorBoxFee: 'Serveurs surchargés hors Europe',
+      competitorCommitment: 'Aucune garantie / 0 remboursement',
+      competitorSkipAds: 'Coupures fréquentes aux matchs',
+      summary: "Les abonnements IPTV low-cost vendus sur des plateformes génériques utilisent des serveurs surchargés hors de Suisse qui figent dès qu'un match de Champions League ou de National League commence. IPTV Suisse opère des nœuds CDN locaux (SwissIX) avec garantie 24h.",
+      deepDive: "La différence entre un revendeur anonyme et un fournisseur premium optimisé pour la Suisse se mesure le soir des grands matchs : routage SwissIX, flux 60 FPS réels (pas de faux 4K upscalé), EPG suisse propre (RTS/SRF/RSI) et support WhatsApp réactif en français et en allemand en moins de 15 minutes.",
+      verdict: "Choisissez la stabilité suisse Anti-Freeze 9.8™ plutôt que des serveurs génériques qui coupent en plein match."
     }
   ];
 
-  return comparisons.map(item => ({
+  return comparisons.map((item) => ({
     params: { brand: item.brand, competitor: item.competitor },
-    props: { comparison: item }
+    props: {
+      comparison: item,
+      otherComparisons: comparisons
+        .filter((c) => c.competitor !== item.competitor)
+        .map((c) => ({ slug: c.competitor, name: c.competitorName }))
+    }
   }));
 }
 
-const { comparison } = Astro.props;
+const { comparison, otherComparisons } = Astro.props;
 const currentYear = new Date().getFullYear();
 const pageTitle = `IPTV Suisse vs ${comparison.competitorName} (${currentYear}) — Comparatif Prix & Qualité`;
-const pageDescription = `Comparatif détaillé IPTV Suisse contre ${comparison.competitorName}. Tarifs, qualité 4K, engagement et économies annuelles pour les foyers suisses.`;
+const pageDescription = `Comparatif détaillé IPTV Suisse contre ${comparison.competitorName} en ${currentYear}. Tarifs en CHF, qualité 4K 60 FPS, engagement et économies annuelles (${comparison.annualSavings}).`;
 
-const comparisonSchema = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": `IPTV Suisse — Comparatif contre ${comparison.competitorName}`,
-  "description": comparison.summary,
-  "brand": {
-    "@type": "Brand",
-    "name": "IPTV Suisse"
+const compFaqs = [
+  {
+    q: `Puis-je résilier ${comparison.competitorName} et garder ma connexion internet actuelle ?`,
+    a: `Oui. L'abonnement IPTV Suisse fonctionne sur n'importe quel fournisseur internet suisse (Swisscom, Sunrise, Salt, Wingo, Init7, Net+). Vous pouvez supprimer uniquement l'option TV tout en conservant votre ligne fibre.`
   },
-  "offers": {
-    "@type": "Offer",
-    "price": "55.00",
-    "priceCurrency": "CHF",
-    "availability": "https://schema.org/InStock",
-    "url": "https://iptvsuisse.it.com/#pricing"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "1940"
+  {
+    q: `Combien économise-t-on en passant de ${comparison.competitorName} à IPTV Suisse ?`,
+    a: `En optant pour notre formule annuelle à CHF 55/an (CHF 4.58/mois) face à ${comparison.competitorName} (${comparison.competitorPriceYear}/an), un foyer suisse économise en moyenne ${comparison.annualSavings} par an sans frais cachés.`
   }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: compFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a }
+  }))
 };
 ---
 
@@ -95,14 +109,27 @@ const comparisonSchema = {
   title={pageTitle}
   description={pageDescription}
   canonical={`/compare/iptv-suisse-vs-${comparison.competitor}`}
-  keywords={[`iptv suisse vs ${comparison.competitorName.toLowerCase()}`, `comparatif ${comparison.competitorName.toLowerCase()}`, `resilier ${comparison.competitorName.toLowerCase()}`, `alternative ${comparison.competitorName.toLowerCase()}`]}
-  schema={comparisonSchema}
+  keywords={[
+    `iptv suisse vs ${comparison.competitorName.toLowerCase()}`,
+    `comparatif ${comparison.competitorName.toLowerCase()}`,
+    `alternative ${comparison.competitorName.toLowerCase()}`,
+    'iptv suisse',
+    'iptv premium'
+  ]}
+  includeProductSchema={true}
+  productName={`IPTV Suisse Premium 4K (Alternative à ${comparison.competitorName})`}
+  schema={faqSchema}
+  breadcrumbs={[
+    { name: 'Accueil', url: '/' },
+    { name: 'Comparatifs TV Suisse', url: '/alternative-cable-tv-suisse' },
+    { name: `IPTV Suisse vs ${comparison.competitorName}`, url: `/compare/iptv-suisse-vs-${comparison.competitor}` }
+  ]}
 >
   <StickyHeader />
 
-  <main class="min-h-screen pt-28 bg-[#0B0C10] text-gray-200">
+  <main class="min-h-screen pt-24 bg-[#0B0C10] text-gray-200">
     <!-- 1. Comparison Hero -->
-    <section class="py-16 md:py-24 relative overflow-hidden">
+    <section class="py-14 md:py-20 relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none -z-10" aria-hidden="true">
         <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#DC2626]/12 rounded-full blur-[140px]"></div>
       </div>
@@ -110,7 +137,7 @@ const comparisonSchema = {
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-black uppercase tracking-wider mb-6">
           <Scale class="w-4 h-4" />
-          <span>Comparatif Télécom Suisse 🇨🇭</span>
+          <span>Comparatif Télécom Suisse {currentYear}</span>
         </div>
 
         <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight mb-6">
@@ -121,7 +148,6 @@ const comparisonSchema = {
           {comparison.summary}
         </p>
 
-        <!-- CTA Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
           <a
             href="#pricing"
@@ -132,7 +158,7 @@ const comparisonSchema = {
           </a>
 
           <a
-            href="https://wa.me/213550592200?text=Bonjour,%20je%20souhaite%20un%20test%20comparatif%20IPTV%20Suisse"
+            href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Bonjour, je souhaite un test gratuit 24h pour comparer avec ${comparison.competitorName}.`)}`}
             target="_blank"
             rel="noopener noreferrer"
             class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-white font-bold text-base transition-colors"
@@ -142,24 +168,12 @@ const comparisonSchema = {
           </a>
         </div>
 
-        <!-- Comparison Visual Graphic with Alt Text -->
-        <div class="max-w-2xl mx-auto mb-12">
-          <img
-            src="/images/comparison-savings.svg"
-            alt={`Comparatif économique et technique entre IPTV Suisse et ${comparison.competitorName}`}
-            class="w-full h-auto rounded-2xl border border-white/10 shadow-2xl"
-            width="800"
-            height="450"
-            loading="lazy"
-          />
-        </div>
-
-        <!-- Head-to-Head Comparison Card -->
+        <!-- Head-to-Head Table -->
         <div class="rounded-3xl bg-[#12141D] border border-white/[0.08] p-6 sm:p-8 shadow-2xl text-left overflow-x-auto">
           <table class="w-full text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-white/[0.08]">
-                <th class="py-4 px-4 text-gray-400 font-semibold text-left">Fonctionnalité / Condition</th>
+                <th class="py-4 px-4 text-gray-400 font-semibold text-left">Critère / Condition</th>
                 <th class="py-4 px-4 text-red-400 font-bold text-left">{comparison.competitorName}</th>
                 <th class="py-4 px-4 text-emerald-400 font-extrabold text-left bg-emerald-950/20 rounded-t-xl">IPTV Suisse</th>
               </tr>
@@ -167,7 +181,7 @@ const comparisonSchema = {
             <tbody class="divide-y divide-white/[0.04]">
               <tr>
                 <td class="py-4 px-4 text-white font-medium">Tarif Mensuel Équivalent</td>
-                <td class="py-4 px-4 text-red-300 font-semibold">{comparison.competitorPriceMonth} /mois</td>
+                <td class="py-4 px-4 text-red-300 font-semibold">{comparison.competitorPriceMonth}</td>
                 <td class="py-4 px-4 text-emerald-400 font-black text-base bg-emerald-950/20">CHF 4.58 /mois (CHF 55 /an)</td>
               </tr>
               <tr>
@@ -181,23 +195,18 @@ const comparisonSchema = {
                 <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">Sans engagement (Liberté totale)</td>
               </tr>
               <tr>
-                <td class="py-4 px-4 text-white font-medium">Frais de Box TV Matérielle</td>
+                <td class="py-4 px-4 text-white font-medium">Infrastructure / Box TV</td>
                 <td class="py-4 px-4 text-gray-400">{comparison.competitorBoxFee}</td>
-                <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">CHF 0 (App sur Smart TV)</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">CHF 0 (Directement sur Smart TV)</td>
               </tr>
               <tr>
-                <td class="py-4 px-4 text-white font-medium">Suppression Pubs Replay</td>
+                <td class="py-4 px-4 text-white font-medium">Replay &amp; Stabilité</td>
                 <td class="py-4 px-4 text-gray-400">{comparison.competitorSkipAds}</td>
-                <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">Inclus d'office sans supplément</td>
-              </tr>
-              <tr>
-                <td class="py-4 px-4 text-white font-medium">Multi-Appareils (Smart TV, Apple TV, Mobile)</td>
-                <td class="py-4 px-4 text-gray-400">Applications limitées ou payantes</td>
-                <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">Tous appareils compatibles</td>
+                <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">Anti-Freeze 9.8™ inclus</td>
               </tr>
               <tr>
                 <td class="py-4 px-4 text-white font-medium">Garantie Remboursement</td>
-                <td class="py-4 px-4 text-gray-400">Aucune (Frais de résiliation anticipée)</td>
+                <td class="py-4 px-4 text-gray-400">Aucune</td>
                 <td class="py-4 px-4 text-emerald-400 font-bold bg-emerald-950/20">24h Satisfait ou Remboursé</td>
               </tr>
             </tbody>
@@ -206,43 +215,62 @@ const comparisonSchema = {
       </div>
     </section>
 
-    <!-- Live Scores Infinite Loop Carousel Directly Under Hero -->
-    <LiveScores />
+    <!-- 2. Detailed Verdict & Analysis -->
+    <section class="py-14 bg-[#0D0F17] border-y border-white/[0.06]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <h2 class="text-2xl sm:text-3xl font-black text-white">
+          Analyse détaillée : pourquoi quitter {comparison.competitorName} en {currentYear} ?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed">{comparison.deepDive}</p>
+        <div class="p-5 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 flex items-start gap-3">
+          <CheckCircle2 class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Verdict de nos experts</p>
+            <p class="text-sm text-gray-200">{comparison.verdict}</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <!-- 2. Features Grid -->
-    <FeatureGrid />
-
-    <!-- 3. Pricing Card (12-Month CHF 55 first, NO TWINT) -->
+    <!-- 3. Pricing -->
     <PricingCard />
 
-    <!-- 4. Referrer -->
-    <ReferralBanner />
+    <!-- 4. Comparison FAQ & Cross-links -->
+    <section class="py-16 bg-[#0D0F17] border-t border-white/[0.06]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-black text-white text-center mb-8">
+          Questions Fréquentes — {comparison.competitorName} vs IPTV Suisse
+        </h2>
+        <div class="space-y-4 mb-12">
+          {compFaqs.map((item) => (
+            <details class="group rounded-2xl bg-[#12141D] border border-white/[0.08] p-5 hover:border-[#DC2626]/40 transition-colors">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-4">
+                <h3 class="text-sm sm:text-base font-bold text-white group-open:text-[#DC2626]">{item.q}</h3>
+                <ChevronDown class="w-4 h-4 text-gray-400 shrink-0 group-open:rotate-180 transition-transform" />
+              </summary>
+              <p class="pt-3 mt-3 border-t border-white/[0.06] text-xs sm:text-sm text-gray-300 leading-relaxed">{item.a}</p>
+            </details>
+          ))}
+        </div>
 
-    <!-- 5. Testimonials -->
-    <UserReviewsSection />
-
-    <!-- 6. Setup Process -->
-    <ProcessSteps />
-
-    <!-- 7. Compatible Devices -->
-    <SupportedDevices />
-
-    <!-- 8. Cities Grid -->
-    <CitiesList />
-
-    <!-- 9. Contact Form -->
-    <ContactForm />
-
-    <!-- 10. FAQ -->
-    <FAQSection />
-
-    <!-- 11. CTA -->
-    <CTASection />
+        <div class="pt-8 border-t border-white/[0.08]">
+          <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">Autres comparatifs TV en Suisse :</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {otherComparisons.map((other) => (
+              <a
+                href={`/compare/iptv-suisse-vs-${other.slug}`}
+                class="p-3.5 rounded-xl bg-[#12141D] border border-white/[0.06] hover:border-[#DC2626]/40 text-xs font-semibold text-gray-200 hover:text-white flex items-center justify-between transition-colors"
+              >
+                <span>vs {other.name}</span>
+                <ArrowRight class="w-3.5 h-3.5 text-[#DC2626]" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <Footer />
   <FloatingWhatsApp />
-  <SocialPopup />
-  <ExitPopup />
-  <GroupsPopup />
 </Layout>

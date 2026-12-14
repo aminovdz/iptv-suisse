@@ -5,26 +5,30 @@ import StickyHeader from '../../components/StickyHeader.astro';
 import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
 import { Calendar, Clock, User, ArrowLeft, ShieldCheck, Zap, MessageCircle, ArrowRight } from 'lucide-astro';
+import { SITE_URL, DEFAULT_OG_IMAGE, LOGO_IMAGE, absoluteUrl } from '../../config/site';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
   return guides.map((guide) => ({
     params: { slug: guide.slug },
-    props: { guide }
+    props: { guide, allGuides: guides }
   }));
 }
 
-const { guide } = Astro.props;
+const { guide, allGuides } = Astro.props;
+const relatedGuides = allGuides.filter((g) => g.slug !== guide.slug).slice(0, 3);
 const { Content } = await guide.render();
 
 const pageTitle = `${guide.data.title} — IPTV Suisse`;
 const pageDescription = guide.data.description;
+const articleImage = guide.data.image && !guide.data.image.endsWith('.svg') ? guide.data.image : DEFAULT_OG_IMAGE;
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": guide.data.title,
   "description": guide.data.description,
+  "image": [absoluteUrl(articleImage)],
   "author": {
     "@type": "Person",
     "name": guide.data.author
@@ -32,13 +36,19 @@ const articleSchema = {
   "publisher": {
     "@type": "Organization",
     "name": "IPTV Suisse",
-    "url": "https://iptvsuisse.it.com"
+    "url": SITE_URL,
+    "logo": {
+      "@type": "ImageObject",
+      "url": absoluteUrl(LOGO_IMAGE),
+      "width": 512,
+      "height": 512
+    }
   },
   "datePublished": guide.data.pubDate.toISOString(),
   "dateModified": (guide.data.updatedDate || guide.data.pubDate).toISOString(),
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": `https://iptvsuisse.it.com/guides/${guide.slug}`
+    "@id": `${SITE_URL}/guides/${guide.slug}`
   }
 };
 ---
@@ -47,8 +57,10 @@ const articleSchema = {
   title={pageTitle}
   description={pageDescription}
   canonical={`/guides/${guide.slug}`}
+  lang={guide.data.lang || 'fr-CH'}
   type="article"
   publishedTime={guide.data.pubDate.toISOString()}
+  modifiedTime={(guide.data.updatedDate || guide.data.pubDate).toISOString()}
   schema={articleSchema}
 >
   <StickyHeader />
@@ -113,6 +125,32 @@ const articleSchema = {
       <article class="prose prose-invert prose-red max-w-none prose-headings:font-bold prose-headings:text-white prose-p:text-gray-300 prose-p:leading-relaxed prose-strong:text-white prose-li:text-gray-300 prose-blockquote:border-[#DC2626] prose-blockquote:bg-white/[0.02] prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl">
         <Content />
       </article>
+
+      <!-- Related Guides Internal Linking -->
+      {relatedGuides.length > 0 && (
+        <section class="mt-14 pt-10 border-t border-white/[0.08]" aria-label="Autres guides recommandés">
+          <h2 class="text-xl sm:text-2xl font-black text-white mb-6">Autres guides IPTV Suisse recommandés</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {relatedGuides.map((rel) => (
+              <a
+                href={`/guides/${rel.slug}`}
+                class="group rounded-2xl bg-[#12141D] border border-white/[0.08] p-5 hover:border-[#DC2626]/40 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">{rel.data.category}</span>
+                  <h3 class="text-sm font-bold text-white group-hover:text-[#DC2626] transition-colors mt-2 mb-2 line-clamp-2">
+                    {rel.data.title}
+                  </h3>
+                  <p class="text-xs text-gray-400 line-clamp-2">{rel.data.description}</p>
+                </div>
+                <span class="text-xs font-bold text-[#60A5FA] mt-4 inline-flex items-center gap-1">
+                  Lire le guide <ArrowRight class="w-3.5 h-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- Bottom Author & Conversion Box -->
       <div class="mt-16 pt-10 border-t border-white/[0.08]">

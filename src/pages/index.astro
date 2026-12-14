@@ -18,16 +18,19 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import SocialPopup from '../components/SocialPopup.astro';
 import ExitPopup from '../components/ExitPopup.astro';
 import GroupsPopup from '../components/GroupsPopup.astro';
+import { MULTILINGUAL_HUB_ALTERNATES } from '../config/site';
 
 const currentYear = new Date().getFullYear();
-const pageTitle = `IPTV Suisse ${currentYear} — Meilleur Abonnement IPTV 4K Stable & Sans Coupure`;
-const pageDescription = "Profitez du meilleur abonnement IPTV Suisse en 4K Ultra HD. Technologie Anti-Freeze 9.8™, chaînes suisses, sport en direct et activation en 2 min. Dès CHF 8";
+const pageTitle = `IPTV Suisse ${currentYear} — Meilleur Abonnement IPTV Premium 4K Sans Coupure`;
+const pageDescription = "Abonnement IPTV Suisse premium en 4K Ultra HD 60 FPS : serveurs suisses Anti-Freeze 9.8™, chaînes romandes, National League & VOD. Sans engagement, dès CHF 8.";
 const pageKeywords = [
   "iptv suisse",
-  "iptv schweiz",
+  "abonnement iptv",
+  "iptv abonnement",
+  "iptv premium",
+  "4k iptv",
   "meilleur iptv suisse",
   "abonnement iptv suisse",
-  "iptv 4k suisse",
   "iptv suisse sans coupure",
   "iptv smart tv suisse",
   "national league suisse iptv"
@@ -39,6 +42,9 @@ const pageKeywords = [
   description={pageDescription}
   keywords={pageKeywords}
   canonical="/"
+  alternates={MULTILINGUAL_HUB_ALTERNATES}
+  includeProductSchema={true}
+  productName="Abonnement IPTV Suisse Premium 4K Ultra HD"
 >
   <!-- Navigation -->
   <StickyHeader />
@@ -54,15 +60,19 @@ const pageKeywords = [
     <!-- Visual Showcase of IPTV Suisse 4K Experience -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-16 relative z-10">
       <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)]">
-        <img
-          src="/images/iptv-suisse-hero.jpg"
-          alt="Interface IPTV Suisse 4K Ultra HD sur Smart TV dans un salon moderne avec vue sur les Alpes suisses"
-          class="w-full h-auto object-cover max-h-[520px]"
-          width="1920"
-          height="1080"
-          loading="eager"
-          fetchpriority="high"
-        />
+        <picture>
+          <source srcset="/images/iptv-suisse-hero.webp" type="image/webp" />
+          <img
+            src="/images/iptv-suisse-hero.jpg"
+            alt="Interface IPTV Suisse Premium 4K Ultra HD sur Smart TV dans un salon moderne en Suisse"
+            class="w-full h-auto object-cover max-h-[520px]"
+            width="1376"
+            height="768"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <div class="absolute inset-0 bg-gradient-to-t from-[#0B0C10] via-transparent to-transparent"></div>
         <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-4 rounded-2xl bg-[#0F111A]/90 backdrop-blur-md border border-white/10">
           <div class="flex items-center gap-3">
@@ -94,6 +104,40 @@ const pageKeywords = [
 
     <!-- 9. Local Swiss Cities & Cantons Grid -->
     <CitiesList />
+
+    <!-- 9b. AI-Overview Quick Summary & Multilingual/Guides Internal Links -->
+    <section class="py-16 bg-[#0D0F17] border-y border-white/[0.06]" aria-labelledby="iptv-summary-heading">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="iptv-summary-heading" class="text-2xl sm:text-3xl font-black text-white mb-4">
+          Quel est le meilleur abonnement IPTV Premium 4K en Suisse en {currentYear} ?
+        </h2>
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed mb-6">
+          Un <strong>abonnement IPTV Suisse</strong> fiable repose sur trois critères essentiels : des serveurs routés via les points d'échange locaux (SwissIX à Zürich et Genève) pour éliminer les coupures sur Swisscom, Sunrise et Salt, un encodage <strong>4K IPTV natif à 60 FPS</strong> indispensable pour le hockey sur glace (National League) et le ski alpin, ainsi qu'une activation immédiate sans contrat de 24 mois. Chez <strong>IPTV Suisse</strong>, les formules démarrent à <strong>CHF 8/mois</strong> (ou <strong>CHF 55/an</strong>, soit CHF 4.58/mois) avec garantie satisfait ou remboursé de 24 heures.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 text-xs sm:text-sm">
+          <a href="/guides/legalite-iptv-suisse-lda-art-19" class="p-4 rounded-2xl bg-[#12141D] border border-white/[0.08] hover:border-[#DC2626]/40 transition-colors">
+            <span class="text-amber-400 font-bold block mb-1">Droit Suisse · LDA Art. 19</span>
+            <span class="text-white font-semibold">L'IPTV est-il légal en Suisse ? Analyse juridique →</span>
+          </a>
+          <a href="/guides/installer-iptv-smart-tv-samsung-lg-suisse" class="p-4 rounded-2xl bg-[#12141D] border border-white/[0.08] hover:border-[#DC2626]/40 transition-colors">
+            <span class="text-[#60A5FA] font-bold block mb-1">Tutoriel Smart TV</span>
+            <span class="text-white font-semibold">Installer IPTV sur Samsung Tizen &amp; LG webOS →</span>
+          </a>
+          <a href="/guides/meilleur-abonnement-iptv-suisse-guide" class="p-4 rounded-2xl bg-[#12141D] border border-white/[0.08] hover:border-[#DC2626]/40 transition-colors">
+            <span class="text-emerald-400 font-bold block mb-1">Comparatif {currentYear}</span>
+            <span class="text-white font-semibold">Comment choisir son abonnement IPTV Premium 4K →</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-gray-400">
+          <span class="font-semibold text-gray-300">Versions régionales Suisse :</span>
+          <a href="/iptv-schweiz" class="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white font-medium transition-colors">🇩🇪 IPTV Schweiz (Deutsch)</a>
+          <a href="/iptv-svizzera" class="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white font-medium transition-colors">🇮🇹 IPTV Svizzera (Italiano)</a>
+          <a href="/en/iptv-switzerland" class="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white font-medium transition-colors">🇬🇧 IPTV Switzerland (English)</a>
+        </div>
+      </div>
+    </section>
 
     <!-- 10. Direct Contact & Support Channels -->
     <ContactForm />

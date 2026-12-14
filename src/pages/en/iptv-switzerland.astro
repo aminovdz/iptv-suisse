@@ -1,0 +1,318 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StickyHeader from '../../components/StickyHeader.astro';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
+import {
+  ShieldCheck,
+  Zap,
+  Star,
+  CheckCircle2,
+  ArrowRight,
+  MessageCircle,
+  Tv,
+  Wifi,
+  Trophy,
+  ChevronDown,
+  Sparkles,
+} from 'lucide-astro';
+import { MULTILINGUAL_HUB_ALTERNATES, WHATSAPP_URL } from '../../config/site';
+
+const currentYear = new Date().getFullYear();
+const pageTitle = `Best IPTV Provider Switzerland ${currentYear} — Premium 4K IPTV Subscription (CHF 8)`;
+const pageDescription =
+  'Looking for the best IPTV provider in Switzerland? Stream 4K IPTV at 60 FPS with Swiss, UK, US, French, German & Italian channels. Anti-Freeze 9.8™, instant activation, from CHF 8.';
+const pageKeywords = [
+  'best iptv provider',
+  'iptv switzerland',
+  '4k iptv',
+  'iptv premium',
+  'germany iptv',
+  'swiss iptv subscription',
+  'iptv zurich expats',
+  'iptv geneva english',
+];
+
+const plans = [
+  {
+    name: '12 Months Premium 4K',
+    badge: 'Recommended · Best Value',
+    price: 'CHF 55',
+    monthly: 'CHF 4.58 / month',
+    highlight: true,
+    features: [
+      'Swiss (FR/DE/IT), UK, US, German & International channels',
+      'True 4K UHD & 60 FPS live sports (Premier League, UCL, F1, National League)',
+      'Swiss CDN routing via SwissIX (Zurich & Geneva) — zero buffering',
+      'Works on Apple TV 4K, Samsung/LG Smart TV, Fire Stick & Android',
+      'Instant 2-minute WhatsApp activation · 24h money-back guarantee',
+    ],
+  },
+  {
+    name: '6 Months Subscription',
+    badge: 'Popular',
+    price: 'CHF 30',
+    monthly: 'CHF 5.00 / month',
+    highlight: false,
+    features: [
+      'Full international & Swiss 4K IPTV channel lineup',
+      'Large multi-language VOD library (Movies & Series)',
+      'Full EPG TV guide & 7-day Catch-up',
+      '24/7 English, French & German WhatsApp support',
+    ],
+  },
+  {
+    name: '3 Months Standard',
+    badge: 'Flexible',
+    price: 'CHF 20',
+    monthly: 'CHF 6.66 / month',
+    highlight: false,
+    features: [
+      'No 24-month telecom lock-in or set-top box fees',
+      'Optimized for Swisscom, Sunrise, Salt & Init7 fiber',
+      'Compatible with TiviMate, IBO Player & IPTV Smarters',
+    ],
+  },
+  {
+    name: '1 Month Starter',
+    badge: 'Try It Out',
+    price: 'CHF 8',
+    monthly: 'CHF 8 one-time',
+    highlight: false,
+    features: [
+      'Full access to all 4K channels & VOD for 30 days',
+      'Instant Xtream Codes & M3U delivery',
+      '24-hour refund guarantee included',
+    ],
+  },
+];
+
+const enFaqs = [
+  {
+    question: 'What makes IPTV Suisse the best IPTV provider in Switzerland for expats?',
+    answer:
+      'Expats in Zurich, Geneva, Basel, Zug, and Lausanne need reliable access to both Swiss channels and home-country entertainment (UK, US, Germany, France, Italy) without paying CHF 120+/month to Swisscom or Sunrise. Our local SwissIX CDN nodes deliver native 4K 60 FPS streams with zero throttling and instant 2-minute setup.',
+  },
+  {
+    question: 'Is using an IPTV subscription legal in Switzerland?',
+    answer:
+      'Under Article 19 of the Swiss Federal Act on Copyright and Related Rights (CopA / LDA / URG), streaming content strictly for private personal use is expressly permitted in Switzerland. No VPN is required, though all major VPNs remain fully compatible.',
+  },
+  {
+    question: 'Which devices support 4K IPTV streaming?',
+    answer:
+      'Our subscription works seamlessly on Apple TV 4K, Samsung Tizen & LG webOS Smart TVs, Amazon Fire TV Stick 4K, Nvidia Shield, Android TV, iOS/Android mobile devices, and Windows/macOS via IBO Player, TiviMate, or IPTV Smarters Pro.',
+  },
+  {
+    question: 'Can I test the 4K IPTV service before subscribing?',
+    answer:
+      'Yes — request a free 24-hour trial directly on WhatsApp and receive your credentials in under 2 minutes. Every paid plan also includes a 24-hour money-back guarantee.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: enFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+
+const whatsappEnTrial = `${WHATSAPP_URL}?text=Hello%2C%20I%20would%20like%20to%20request%20a%20free%2024h%20IPTV%20Switzerland%20trial.`;
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  keywords={pageKeywords}
+  lang="en-CH"
+  canonical="/en/iptv-switzerland"
+  alternates={MULTILINGUAL_HUB_ALTERNATES}
+  includeProductSchema={true}
+  productName="IPTV Switzerland Premium 4K Subscription"
+  schema={faqSchema}
+>
+  <StickyHeader currentPath="/en/iptv-switzerland" activeLang="en" />
+
+  <main class="min-h-screen bg-[#0B0C10] text-gray-200">
+    <!-- Hero -->
+    <section class="relative pt-14 pb-20 md:pt-20 md:pb-28 overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none -z-10" aria-hidden="true">
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[850px] h-[380px] bg-gradient-to-b from-[#DC2626]/15 via-[#2563EB]/12 to-transparent rounded-full blur-[140px]"></div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-4xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12141D] border border-[#DC2626]/30 text-xs font-bold text-gray-200 mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span>Switzerland Expat Edition · Zurich, Geneva, Basel, Zug · 99.9% Uptime</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-6">
+            Best <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#F59E0B]">IPTV Provider</span> in Switzerland ({currentYear}) — True 4K IPTV Streaming
+          </h1>
+
+          <p class="text-base sm:text-lg text-gray-300 leading-relaxed mb-8 max-w-3xl mx-auto">
+            Built for Swiss households and international expats. Watch Swiss, UK, US, German (<strong>Germany IPTV</strong>), French, and Italian live TV &amp; sports in buffer-free <strong>4K IPTV</strong> 60 FPS — starting at <strong>CHF 8/month</strong> or <strong>CHF 55/year</strong> with zero contract lock-in.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+            <a
+              href="#pricing"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white font-black text-base shadow-xl shadow-red-900/30 hover:scale-[1.02] transition-transform"
+            >
+              <span>View 4K Plans (from CHF 8)</span>
+              <ArrowRight class="w-5 h-5" />
+            </a>
+            <a
+              href={whatsappEnTrial}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-[#12141D] border border-white/[0.12] hover:border-[#25D366]/50 text-white font-bold text-base transition-colors"
+            >
+              <MessageCircle class="w-5 h-5 text-[#25D366]" />
+              <span>Free 24h WhatsApp Trial</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto pt-6 border-t border-white/[0.08]">
+            <div>
+              <div class="flex items-center justify-center gap-1 text-amber-400 font-black text-base">
+                <Star class="w-4 h-4 fill-amber-400" /> 4.9 / 5
+              </div>
+              <p class="text-xs text-gray-400 mt-1">1,940+ Verified Reviews</p>
+            </div>
+            <div>
+              <div class="text-white font-black text-base flex items-center justify-center gap-1">
+                <Zap class="w-4 h-4 text-[#DC2626]" /> Anti-Freeze 9.8™
+              </div>
+              <p class="text-xs text-gray-400 mt-1">Native 4K 60 FPS Sports</p>
+            </div>
+            <div>
+              <div class="text-white font-black text-base flex items-center justify-center gap-1">
+                <ShieldCheck class="w-4 h-4 text-emerald-400" /> 24h Guarantee
+              </div>
+              <p class="text-xs text-gray-400 mt-1">100% Refundable</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="py-16 bg-[#0D0F17] border-y border-white/[0.06]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#12141D] border border-white/[0.08]">
+          <Trophy class="w-8 h-8 text-amber-400 mb-4" />
+          <h2 class="text-lg font-bold text-white mb-2">Global &amp; Swiss Live Sports</h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Stream Premier League, Champions League, Formula 1, NFL, NBA, Tennis Grand Slams, Alpine Ski World Cup, and Swiss National League hockey in crisp 60 FPS.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#12141D] border border-white/[0.08]">
+          <Wifi class="w-8 h-8 text-[#60A5FA] mb-4" />
+          <h2 class="text-lg font-bold text-white mb-2">Zero Throttling on Swiss ISPs</h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Direct SwissIX peering keeps latency minimal across Swisscom, Sunrise, Salt, Wingo, and Init7 — even during peak match nights.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#12141D] border border-white/[0.08]">
+          <Tv class="w-8 h-8 text-[#DC2626] mb-4" />
+          <h2 class="text-lg font-bold text-white mb-2">Any Device, 2-Minute Setup</h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+            Watch on Apple TV 4K, Samsung &amp; LG Smart TVs, Amazon Fire Stick, Nvidia Shield, iPhone, Android, or laptop with full EPG &amp; catch-up TV.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 bg-[#0B0C10]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#DC2626]/10 border border-[#DC2626]/30 text-[#DC2626] text-xs font-bold uppercase tracking-wider mb-4">
+            <Sparkles class="w-3.5 h-3.5 text-amber-400" />
+            <span>Transparent CHF Pricing · No Auto-Renewal</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-black text-white mb-3">
+            Choose Your <span class="text-[#DC2626]">4K IPTV Premium</span> Plan
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {plans.map((plan) => (
+            <div
+              class={`rounded-3xl p-6 flex flex-col justify-between border ${
+                plan.highlight
+                  ? 'bg-gradient-to-b from-[#1A1216] to-[#12141D] border-[#DC2626] shadow-[0_0_35px_rgba(220,38,38,0.2)]'
+                  : 'bg-[#12141D] border-white/[0.08]'
+              }`}
+            >
+              <div>
+                <span class={`inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-4 ${plan.highlight ? 'bg-[#DC2626] text-white' : 'bg-white/[0.06] text-amber-400'}`}>
+                  {plan.badge}
+                </span>
+                <h3 class="text-lg font-extrabold text-white mb-2">{plan.name}</h3>
+                <div class="mb-5">
+                  <span class="text-4xl font-black text-white">{plan.price}</span>
+                  <span class="block text-xs text-emerald-400 font-semibold mt-1">{plan.monthly}</span>
+                </div>
+                <ul class="space-y-2.5 text-xs text-gray-300 mb-6">
+                  {plan.features.map((feat) => (
+                    <li class="flex items-start gap-2">
+                      <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a
+                href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Hello, I would like to activate the ${plan.name} (${plan.price}) IPTV Switzerland plan.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl text-xs font-black transition-all ${
+                  plan.highlight
+                    ? 'bg-gradient-to-r from-[#DC2626] to-[#EF4444] text-white hover:scale-[1.02]'
+                    : 'bg-white/[0.08] hover:bg-white/[0.14] text-white'
+                }`}
+              >
+                <MessageCircle class="w-4 h-4" />
+                <span>Order Now</span>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-[#0D0F17] border-t border-white/[0.06]">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-4xl font-black text-white text-center mb-10">
+          Frequently Asked Questions — <span class="text-[#DC2626]">IPTV Switzerland</span>
+        </h2>
+        <div class="space-y-4">
+          {enFaqs.map((faq) => (
+            <details class="group rounded-2xl bg-[#12141D] border border-white/[0.08] p-6 hover:border-[#DC2626]/40 transition-colors">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-4">
+                <h3 class="text-base sm:text-lg font-bold text-white group-open:text-[#DC2626]">{faq.question}</h3>
+                <ChevronDown class="w-5 h-5 text-gray-400 shrink-0 group-open:rotate-180 transition-transform" />
+              </summary>
+              <p class="pt-4 mt-3 border-t border-white/[0.06] text-xs sm:text-sm text-gray-300 leading-relaxed">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+  <FloatingWhatsApp />
+</Layout>

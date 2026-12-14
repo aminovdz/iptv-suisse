@@ -1,6 +1,12 @@
 ---
 import { Mail, MessageCircle, Send, Clock, ShieldCheck, CheckCircle2, Sparkles } from 'lucide-astro';
 
+interface Props {
+  headingAs?: 'h1' | 'h2';
+}
+const { headingAs = 'h2' } = Astro.props;
+const HeadingTag = headingAs;
+
 const whatsappUrl = "https://wa.me/213550592200?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20le%20formulaire%20du%20site%20IPTV%20Suisse.";
 const whatsappChannelUrl = "https://whatsapp.com/channel/0029VayVaLpD8SE3bf8wMY3v";
 const telegramChannelUrl = "https://t.me/castvera_com";
@@ -21,9 +27,9 @@ const telegramChannelUrl = "https://t.me/castvera_com";
         <span>Assistance & Support Dédié</span>
       </div>
 
-      <h2 id="contact-heading" class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-4">
+      <HeadingTag id="contact-heading" class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight mb-4">
         Contactez le Support <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] to-[#EF4444]">IPTV Suisse</span>
-      </h2>
+      </HeadingTag>
 
       <p class="text-gray-300 text-base sm:text-lg font-normal">
         Une question technique, une demande de test 24h ou une assistance de configuration ? Nos conseillers francophones vous répondent 7j/7.
@@ -73,8 +79,8 @@ const telegramChannelUrl = "https://t.me/castvera_com";
             </div>
             <div>
               <p class="text-xs text-gray-400 font-medium">Contact Général & Commandes</p>
-              <a href="mailto:contact@iptvsuisse.it.com" class="text-sm font-bold text-white hover:text-[#DC2626] transition-colors">
-                contact@iptvsuisse.it.com
+              <a href="mailto:contact@iptv-suisse.pro" class="text-sm font-bold text-white hover:text-[#DC2626] transition-colors">
+                contact@iptv-suisse.pro
               </a>
             </div>
           </div>

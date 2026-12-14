@@ -3,9 +3,10 @@ import { Tv, MessageCircle, Menu, X, ArrowRight } from 'lucide-astro';
 
 interface Props {
   currentPath?: string;
+  activeLang?: 'fr' | 'de' | 'it' | 'en';
 }
 
-const { currentPath = Astro.url.pathname } = Astro.props;
+const { currentPath = Astro.url.pathname, activeLang = 'fr' } = Astro.props;
 
 const navLinks = [
   { name: 'Accueil', href: '/' },
@@ -76,11 +77,13 @@ const whatsappTrialUrl = "https://wa.me/213550592200?text=Bonjour%2C%20je%20souh
       <div class="hidden sm:flex items-center gap-3">
         <!-- Language indicator -->
         <div class="flex items-center bg-[#12141D] border border-white/[0.08] rounded-lg px-2.5 py-1 text-xs text-gray-300 font-semibold gap-1.5">
-          <span class="text-white">🇨🇭 FR</span>
+          <a href="/" class={activeLang === 'fr' ? 'text-white font-bold' : 'hover:text-white transition-colors'} title="IPTV Suisse (Français)">FR</a>
           <span class="text-gray-600">|</span>
-          <a href="/locations/zurich" class="hover:text-white transition-colors" title="Deutschschweiz">DE</a>
+          <a href="/iptv-schweiz" class={activeLang === 'de' ? 'text-white font-bold' : 'hover:text-white transition-colors'} title="IPTV Schweiz (Deutsch)">DE</a>
           <span class="text-gray-600">|</span>
-          <a href="/locations/lugano" class="hover:text-white transition-colors" title="Svizzera italiana">IT</a>
+          <a href="/iptv-svizzera" class={activeLang === 'it' ? 'text-white font-bold' : 'hover:text-white transition-colors'} title="IPTV Svizzera (Italiano)">IT</a>
+          <span class="text-gray-600">|</span>
+          <a href="/en/iptv-switzerland" class={activeLang === 'en' ? 'text-white font-bold' : 'hover:text-white transition-colors'} title="IPTV Switzerland (English)">EN</a>
         </div>
 
         <a
@@ -153,11 +156,13 @@ const whatsappTrialUrl = "https://wa.me/213550592200?text=Bonjour%2C%20je%20souh
       <div class="flex items-center justify-between px-2 text-xs text-gray-400">
         <span>Régions linguistiques :</span>
         <div class="flex gap-2">
-          <span class="font-bold text-[#DC2626]">Français 🇨🇭</span>
+          <a href="/" class={activeLang === 'fr' ? 'font-bold text-[#DC2626]' : 'text-gray-300 hover:text-white'}>Français</a>
           <span>·</span>
-          <a href="/locations/zurich" class="text-gray-300 hover:text-white">Deutsch</a>
+          <a href="/iptv-schweiz" class={activeLang === 'de' ? 'font-bold text-[#DC2626]' : 'text-gray-300 hover:text-white'}>Deutsch</a>
           <span>·</span>
-          <a href="/locations/lugano" class="text-gray-300 hover:text-white">Italiano</a>
+          <a href="/iptv-svizzera" class={activeLang === 'it' ? 'font-bold text-[#DC2626]' : 'text-gray-300 hover:text-white'}>Italiano</a>
+          <span>·</span>
+          <a href="/en/iptv-switzerland" class={activeLang === 'en' ? 'font-bold text-[#DC2626]' : 'text-gray-300 hover:text-white'}>English</a>
         </div>
       </div>
 

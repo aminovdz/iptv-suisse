@@ -68,4 +68,4 @@ Sur votre téléviseur, appuyez sur le bouton vert ou rechargez l'application (*
 
 ## 4. Une question ou un blocage ?
 
-Notre support technique basé en Suisse est joignable 7 jours sur 7 sur WhatsApp et par e-mail (`contact@iptvsuisse.it.com`). Si vous rencontrez la moindre difficulté lors de l'installation, un conseiller vous répond et prend en charge le paramétrage de votre Smart TV.
+Notre support technique basé en Suisse est joignable 7 jours sur 7 sur WhatsApp et par e-mail (`contact@iptv-suisse.pro`). Si vous rencontrez la moindre difficulté lors de l'installation, un conseiller vous répond et prend en charge le paramétrage de votre Smart TV.

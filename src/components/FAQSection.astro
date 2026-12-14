@@ -1,6 +1,12 @@
 ---
 import { ChevronDown, Sparkles, ShieldCheck } from 'lucide-astro';
 
+interface Props {
+  includeSchema?: boolean;
+}
+
+const { includeSchema = true } = Astro.props;
+
 const faqs = [
   {
     question: "Qu'est-ce que l'IPTV et comment fonctionne le service en Suisse ?",
@@ -52,7 +58,7 @@ const faqSchema = {
 ---
 
 <!-- FAQ Structured Data Injection -->
-<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+{includeSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
 
 <section id="faq" class="py-20 md:py-32 bg-[#090A0F] relative overflow-hidden" aria-labelledby="faq-heading">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
